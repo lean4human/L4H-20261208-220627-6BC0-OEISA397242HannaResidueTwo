@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-220627-6BC0-OEISA397242HannaResidueTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the integer coefficients of the ordinary formal power series $A(x)=\\sum_{n\\ge0}a(n)x^n$ defined by\n$$A(x)=\\exp\\!\\left(x+\\sum_{m\\ge2}\\frac{m^2-1}{m^2}\\,a(m)x^m\\right).$$\nProve that for every positive integer $n$, the following equivalence holds.\n$$a(n)\\equiv 2\\pmod 3\\quad\\Longleftrightarrow\\quad n+2=3^i+3^j\\text{ for some }0\\le i<j.$$",
+          "title": "Hanna’s residue-two conjecture for OEIS A397242",
+          "value": "The equivalence identifies exactly the indices whose coefficients have remainder two modulo three. They are the positive indices for which the base-three expansion of n+2 has exactly two digits equal to one and every other digit equal to zero."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为普通形式幂级数 $A(x)=\\sum_{n\\ge0}a(n)x^n$ 的整数系数，其中 $A(x)$ 由下式定义。\n$$A(x)=\\exp\\!\\left(x+\\sum_{m\\ge2}\\frac{m^2-1}{m^2}\\,a(m)x^m\\right).$$\n证明对每个正整数 $n$，$a(n)\\equiv 2\\pmod 3$ 当且仅当存在非负整数 $i<j$，使得 $n+2=3^i+3^j$。",
+          "title": "Hanna 的 OEIS A397242 模 3 余 2 猜想",
+          "value": "该等价关系刻画了系数模 3 余 2 的全部下标。对正下标而言，这恰好要求 n+2 的三进制展开有且仅有两个数位为 1，其余数位均为 0。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A397242, third conjecture in COMMENTS (%C). Paul D. Hanna added it in revision #2 on June 19, 2026. It appears in revision #23, approved June 27, 2026. The defining equation is in NAME (%N).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed this equivalence in OEIS revision #2. The TrureTuring project proves both directions for all positive indices in D5.S1.Recurrence.Residue.ExponentialSquareWeightTernarySupport.hanna_conjecture_two at commit 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29. The present Lean4Human proof identifies the coefficients specified by the OEIS exponential equation with those of the TrureTuring theorem.",
+        "revision": "7d2baa38f9f4a97635d694b1cb3da6d2aa00e0f2",
+        "sha256": "78097424d6e9ea904209dddc4a5289ace4733e7b218921dce6464fc6336f65d5"
+      },
+      "state": "preparing",
+      "target_digest": "e6ae495176397ba873972e6086d68ca346227b7963a24b15bfb8f42d7e1bb433"
+    }
+  }
 }
