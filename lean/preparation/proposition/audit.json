@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "a(0)=1 and a(1)=1 follow from the equation.",
+      "clause": "ordinary-integer-coefficients",
+      "conclusion": "The coefficient at degree n is a n cast into ℚ.",
+      "definitions": "mk forms an ordinary formal power series without factorial scaling, casting its integer coefficients into ℚ.",
+      "dependencies": "Mathlib PowerSeries.mk and the pinned upstream recurrence.",
+      "hypotheses": "The source defines an integer sequence starting at index zero. It is constrained by the exact self-referential equation.",
+      "nonvacuity": "OEIS begins 1, 1, 2, 15, 244. The integer recurrence in the pinned ExponentialSquareWeightCatalanParity module constructs a normalized series. Its log_derivative_identity and coeff_M_rat recover the exponential equation with zero constant exponent. At n=2 the conjecture predicts 2 ≡ 2 modulo 3 since 4=3^0+3^1.",
+      "quantifiers": "All functions a : ℕ → ℤ satisfying the defining equation.",
+      "scope_and_credit": "Paul D. Hanna added the conjecture and defining equation in OEIS A397242 revision #2 on June 19, 2026 at 10:44:48 EDT. Revision #23 was approved June 27. The TrureTuring project gives hanna_conjecture_two at commit 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29, Blueprint Theorem 1.3. The local adapter uses generating_unique to identify the coefficients of the original equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees zero and one are explicitly distinct from the summation beginning at degree two.",
+      "clause": "exponential-equation",
+      "conclusion": "The target imposes precisely the NAME formula and hence a(0)=1.",
+      "definitions": "Degree zero is 0, degree one is 1, and every degree m≥2 uses rational (m²−1)a(m)/m². The surrounding target is equality with exp.subst of that exponent.",
+      "dependencies": "Mathlib formal exponential, substitution and derivative; upstream log_derivative_identity, coeff_M_rat and generating_unique.",
+      "hypotheses": "The exponent has zero constant coefficient, so formal substitution is defined. Denominator m² is nonzero at m≥2.",
+      "nonvacuity": "OEIS begins 1, 1, 2, 15, 244. The integer recurrence in the pinned ExponentialSquareWeightCatalanParity module constructs a normalized series. Its log_derivative_identity and coeff_M_rat recover the exponential equation with zero constant exponent. At n=2 the conjecture predicts 2 ≡ 2 modulo 3 since 4=3^0+3^1.",
+      "quantifiers": "For every sequence a under the source equation, the piecewise exponent describes every natural degree.",
+      "scope_and_credit": "Paul D. Hanna added the conjecture and defining equation in OEIS A397242 revision #2 on June 19, 2026 at 10:44:48 EDT. Revision #23 was approved June 27. The TrureTuring project gives hanna_conjecture_two at commit 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29, Blueprint Theorem 1.3. The local adapter uses generating_unique to identify the coefficients of the original equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 is excluded by the source. n=1 is included.",
+      "clause": "positive-index",
+      "conclusion": "The equivalence holds at all positive indices.",
+      "definitions": "n indexes the coefficient and n+2 is the argument of the ternary support.",
+      "dependencies": "Natural number arithmetic and the upstream all-positive-index hanna_conjecture_two.",
+      "hypotheses": "The sequence satisfies the defining exponential equation.",
+      "nonvacuity": "n=1 and n=2 are admissible indices, and the sequence is constructed by the pinned integer recurrence.",
+      "quantifiers": "After universally quantifying over sequences satisfying the equation, every natural index n with 0 < n is quantified in the equivalence. There is no upper bound on n.",
+      "scope_and_credit": "Paul D. Hanna added the conjecture and defining equation in OEIS A397242 revision #2 on June 19, 2026 at 10:44:48 EDT. Revision #23 was approved June 27. The TrureTuring project gives hanna_conjecture_two at commit 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29, Blueprint Theorem 1.3. The local adapter uses generating_unique to identify the coefficients of the original equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent 0 is allowed, consistent with A038464 beginning at 4=1+3. Equal exponents are excluded. The iff retains both directions.",
+      "clause": "residue-two-iff",
+      "conclusion": "Exactly the positive indices whose shifted value is in A038464 have coefficient remainder 2.",
+      "definitions": "Integer % 3 = 2 represents the congruence to 2. Natural i<j expresses distinct powers of 3 with unordered choices represented in increasing order.",
+      "dependencies": "Integer Euclidean remainder and natural exponentiation; hanna_conjecture_two at the fixed source commit.",
+      "hypotheses": "The source equation and n>0 apply to both directions.",
+      "nonvacuity": "n=2 has a(2)=2 and n+2=4, attained by i=0,j=1. n=1 has a(1)=1 and n+2=3.",
+      "quantifiers": "For each positive n, ∃ i j : ℕ, i < j, with n+2 equal to the sum of the two powers.",
+      "scope_and_credit": "Paul D. Hanna added the conjecture and defining equation in OEIS A397242 revision #2 on June 19, 2026 at 10:44:48 EDT. Revision #23 was approved June 27. The TrureTuring project gives hanna_conjecture_two at commit 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29, Blueprint Theorem 1.3. The local adapter uses generating_unique to identify the coefficients of the original equation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d9e7d49e2697aea17c52c27f8c2c92d18df3d2af15b1306366865359ad1a1754",
+  "repository": "lean4human/L4H-20261208-220627-6BC0-OEISA397242HannaResidueTwo",
+  "reviewer_operation": "site-review-ZLit7lau4uOZD3d6qI0iXSZAVDrzYFOOt22vkJaMv9E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen publication matches the OEIS NAME and the entire third conjecture in COMMENTS. The review independently checked the public revision history, the current revision #23, and A038464. Each material definition, domain, source equation, index restriction and both implications is represented in the frozen Lean proposition. The bilingual publication gives the original author and date and credits the later fixed formal solution. The two other modular conjectures and asymptotic comments are distinct source claims.",
+  "source_digest": "78097424d6e9ea904209dddc4a5289ace4733e7b218921dce6464fc6336f65d5",
+  "target_id": "proposition"
+}

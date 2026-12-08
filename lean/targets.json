@@ -24,6 +24,30 @@
           "value": "该等价关系刻画了系数模 3 余 2 的全部下标。对正下标而言，这恰好要求 n+2 的三进制展开有且仅有两个数位为 1，其余数位均为 0。"
         }
       },
+      "review": {
+        "boundary_cases": "The source starts at 0, but the residue conjecture starts at 1. The exponent includes 3^0 and requires two distinct powers.",
+        "correspondence": {
+          "conclusion": "a(n) ≡ 2 (mod 3) if and only if n+2=3^i+3^j for some natural exponents i<j.",
+          "correspondence": "The frozen bilingual statement, formal equation, integer domains, positive-index quantifier and two directions agree with the original conjecture. Because the inner series has constant coefficient zero, exp.subst is legitimate. Sorting the two distinct exponents gives i<j exactly. A038464 starts with 4 and explicitly includes 3^0.",
+          "definitions": "The ordinary series is PowerSeries.mk on integer coefficients cast into ℚ. A397242ResidueTwo.exponent has degree-zero coefficient 0, degree-one coefficient 1 and degree m≥2 coefficient (m²−1)a(m)/m² over ℚ. Formal exponential is obtained by substituting into PowerSeries.exp ℚ. Integer remainder uses modulus 3.",
+          "hypotheses": "For any sequence a : ℕ → ℤ satisfying the exact formal exponential equation, consider each n : ℕ with 0 < n. The constant coefficient a(0)=1 follows from the equation.",
+          "reviewer": "site-review-ZLit7lau4uOZD3d6qI0iXSZAVDrzYFOOt22vkJaMv9E",
+          "scope": "The third conjecture alone is the registered proposition. The parity and residue-one conjectures have separate dossiers and topic IDs. The apparent finite nonzero limit of a(n)/(n!)² and the decimal identification credited to Vaclav Kotesovec are separate unresolved evidence items.",
+          "source_statement": "OEIS A397242, revision #23, NAME (%N) and the third COMMENTS (%C) conjecture. Revision #2 history records Hanna adding both at 10:44:48 EDT on June 19, 2026. https://oeis.org/A397242/internal and https://oeis.org/history?seq=A397242&start=20. A038464 lists sums of two distinct powers of three."
+        },
+        "dependencies": "Mathlib.RingTheory.PowerSeries.Exp, integer remainder and natural powers. Proof evidence uses the fixed TrureTuring coefficient uniqueness and residue-two theorem.",
+        "domains": "Sequences ℕ → ℤ, ordinary formal power series over ℚ, positive natural indices, and ordered nonnegative natural exponents.",
+        "evidence": {
+          "audit_sha256": "c08db5a491e3e1162ac595f0b4ec8014dc2d8cf68ab2538b51f5181d36ed9426",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d9e7d49e2697aea17c52c27f8c2c92d18df3d2af15b1306366865359ad1a1754"
+        },
+        "nonvacuity": "OEIS begins 1, 1, 2, 15, 244. The integer recurrence in the pinned ExponentialSquareWeightCatalanParity module constructs a normalized series. Its log_derivative_identity and coeff_M_rat recover the exponential equation with zero constant exponent. At n=2 the conjecture predicts 2 ≡ 2 modulo 3 since 4=3^0+3^1.",
+        "preparer": "site-publication-7d2baa38f9f4a97635d694b1cb3da6d2aa00e0f2",
+        "reviewer": "site-review-ZLit7lau4uOZD3d6qI0iXSZAVDrzYFOOt22vkJaMv9E",
+        "source_sha256": "78097424d6e9ea904209dddc4a5289ace4733e7b218921dce6464fc6336f65d5",
+        "target_digest": "e6ae495176397ba873972e6086d68ca346227b7963a24b15bfb8f42d7e1bb433"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "7d2baa38f9f4a97635d694b1cb3da6d2aa00e0f2",
         "sha256": "78097424d6e9ea904209dddc4a5289ace4733e7b218921dce6464fc6336f65d5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e6ae495176397ba873972e6086d68ca346227b7963a24b15bfb8f42d7e1bb433"
     }
   }

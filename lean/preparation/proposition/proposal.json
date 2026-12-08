@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the integer coefficients of the ordinary formal power series $A(x)=\\sum_{n\\ge0}a(n)x^n$ defined by",
+      "id": "ordinary-integer-coefficients",
+      "lean_fragment": "∀ a : ℕ → ℤ,\n    PowerSeries.mk (fun n => (a n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=\\exp\\!\\left(x+\\sum_{m\\ge2}\\frac{m^2-1}{m^2}\\,a(m)x^m\\right).$$",
+      "id": "exponential-equation",
+      "lean_fragment": "if n = 0 then 0 else if n = 1 then 1 else\n      ((n : ℚ) ^ 2 - 1) * (a n : ℚ) / (n : ℚ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$, the following equivalence holds.",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)\\equiv 2\\pmod 3\\quad\\Longleftrightarrow\\quad n+2=3^i+3^j\\text{ for some }0\\le i<j.$$",
+      "id": "residue-two-iff",
+      "lean_fragment": "(a n % 3 = 2 ↔ ∃ i j : ℕ, i < j ∧ n + 2 = 3 ^ i + 3 ^ j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7d2baa38f9f4a97635d694b1cb3da6d2aa00e0f2",
+  "reading": {
+    "en": {
+      "contribution": "It gives an equivalence between integer coefficient residue two and support at the sums of two distinct powers of three after shifting the index by two.",
+      "credit": "Paul D. Hanna added the conjecture and defining equation in OEIS A397242 revision #2 on June 19, 2026 at 10:44:48 EDT. Revision #23 was approved June 27. The TrureTuring project gives hanna_conjecture_two at commit 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29, Blueprint Theorem 1.3. The local adapter uses generating_unique to identify the coefficients of the original equation.",
+      "motivation": "The conjecture sharply characterizes the positive indices of an implicitly defined ordinary generating series with residue two modulo three.",
+      "statement": "Let $a(n)$ be the integer coefficients of the ordinary formal power series $A(x)=\\sum_{n\\ge0}a(n)x^n$ defined by\n$$A(x)=\\exp\\!\\left(x+\\sum_{m\\ge2}\\frac{m^2-1}{m^2}\\,a(m)x^m\\right).$$\nProve that for every positive integer $n$, the following equivalence holds.\n$$a(n)\\equiv 2\\pmod 3\\quad\\Longleftrightarrow\\quad n+2=3^i+3^j\\text{ for some }0\\le i<j.$$",
+      "title": "Hanna’s residue-two conjecture for OEIS A397242"
+    },
+    "zh": {
+      "contribution": "它将整数系数模三余二与下标加二可写为两个不同的三的幂之和建立双向等价。",
+      "credit": "Paul D. Hanna 于 2026 年 6 月 19 日 10:44:48 EDT 在 OEIS A397242 修订 #2 提出此猜想并给出定义方程。修订 #23 于 6 月 27 日获批准。TrureTuring 在固定提交 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29 的 hanna_conjecture_two 证明了完整结论，对应 Blueprint 定理 1.3。本地解答通过 generating_unique 将原方程系数与该定理所用数列逐项识别。",
+      "motivation": "该猜想精确刻画由隐式指数方程定义的普通生成函数中模三余二的正下标。",
+      "statement": "设 $a(n)$ 为普通形式幂级数 $A(x)=\\sum_{n\\ge0}a(n)x^n$ 的整数系数，其中 $A(x)$ 由下式定义。\n$$A(x)=\\exp\\!\\left(x+\\sum_{m\\ge2}\\frac{m^2-1}{m^2}\\,a(m)x^m\\right).$$\n证明对每个正整数 $n$，$a(n)\\equiv 2\\pmod 3$ 当且仅当存在非负整数 $i<j$，使得 $n+2=3^i+3^j$。",
+      "title": "Hanna 的 OEIS A397242 模 3 余 2 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-220627-6BC0-OEISA397242HannaResidueTwo",
+  "review_scope": {
+    "boundary_cases": "The source starts at 0, but the residue conjecture starts at 1. The exponent includes 3^0 and requires two distinct powers.",
+    "correspondence": {
+      "conclusion": "a(n) ≡ 2 (mod 3) if and only if n+2=3^i+3^j for some natural exponents i<j.",
+      "correspondence": "The frozen bilingual statement, formal equation, integer domains, positive-index quantifier and two directions agree with the original conjecture. Because the inner series has constant coefficient zero, exp.subst is legitimate. Sorting the two distinct exponents gives i<j exactly. A038464 starts with 4 and explicitly includes 3^0.",
+      "definitions": "The ordinary series is PowerSeries.mk on integer coefficients cast into ℚ. A397242ResidueTwo.exponent has degree-zero coefficient 0, degree-one coefficient 1 and degree m≥2 coefficient (m²−1)a(m)/m² over ℚ. Formal exponential is obtained by substituting into PowerSeries.exp ℚ. Integer remainder uses modulus 3.",
+      "hypotheses": "For any sequence a : ℕ → ℤ satisfying the exact formal exponential equation, consider each n : ℕ with 0 < n. The constant coefficient a(0)=1 follows from the equation.",
+      "reviewer": "site-review-ZLit7lau4uOZD3d6qI0iXSZAVDrzYFOOt22vkJaMv9E",
+      "scope": "The third conjecture alone is the registered proposition. The parity and residue-one conjectures have separate dossiers and topic IDs. The apparent finite nonzero limit of a(n)/(n!)² and the decimal identification credited to Vaclav Kotesovec are separate unresolved evidence items.",
+      "source_statement": "OEIS A397242, revision #23, NAME (%N) and the third COMMENTS (%C) conjecture. Revision #2 history records Hanna adding both at 10:44:48 EDT on June 19, 2026. https://oeis.org/A397242/internal and https://oeis.org/history?seq=A397242&start=20. A038464 lists sums of two distinct powers of three."
+    },
+    "dependencies": "Mathlib.RingTheory.PowerSeries.Exp, integer remainder and natural powers. Proof evidence uses the fixed TrureTuring coefficient uniqueness and residue-two theorem.",
+    "domains": "Sequences ℕ → ℤ, ordinary formal power series over ℚ, positive natural indices, and ordered nonnegative natural exponents.",
+    "nonvacuity": "OEIS begins 1, 1, 2, 15, 244. The integer recurrence in the pinned ExponentialSquareWeightCatalanParity module constructs a normalized series. Its log_derivative_identity and coeff_M_rat recover the exponential equation with zero constant exponent. At n=2 the conjecture predicts 2 ≡ 2 modulo 3 since 4=3^0+3^1.",
+    "preparer": "site-publication-7d2baa38f9f4a97635d694b1cb3da6d2aa00e0f2",
+    "reviewer": "site-review-ZLit7lau4uOZD3d6qI0iXSZAVDrzYFOOt22vkJaMv9E",
+    "source_sha256": "78097424d6e9ea904209dddc4a5289ace4733e7b218921dce6464fc6336f65d5",
+    "target_digest": "e6ae495176397ba873972e6086d68ca346227b7963a24b15bfb8f42d7e1bb433"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A397242, third conjecture in COMMENTS (%C). Paul D. Hanna added it in revision #2 on June 19, 2026. It appears in revision #23, approved June 27, 2026. The defining equation is in NAME (%N).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed this equivalence in OEIS revision #2. The TrureTuring project proves both directions for all positive indices in D5.S1.Recurrence.Residue.ExponentialSquareWeightTernarySupport.hanna_conjecture_two at commit 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29. The present Lean4Human proof identifies the coefficients specified by the OEIS exponential equation with those of the TrureTuring theorem.",
+    "revision": "7d2baa38f9f4a97635d694b1cb3da6d2aa00e0f2",
+    "sha256": "78097424d6e9ea904209dddc4a5289ace4733e7b218921dce6464fc6336f65d5"
+  },
+  "source_digest": "78097424d6e9ea904209dddc4a5289ace4733e7b218921dce6464fc6336f65d5",
+  "sources": {
+    "README.md": {
+      "sha256": "78097424d6e9ea904209dddc4a5289ace4733e7b218921dce6464fc6336f65d5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Exp\n\n/-- The exponent in the defining ordinary generating function of OEIS A397242. -/\nnoncomputable def A397242ResidueTwo.exponent (a : ℕ → ℤ) : PowerSeries ℚ :=\n  PowerSeries.mk fun n =>\n    if n = 0 then 0 else if n = 1 then 1 else\n      ((n : ℚ) ^ 2 - 1) * (a n : ℚ) / (n : ℚ) ^ 2\n\n/-- OEIS A397242, third conjecture in the COMMENTS field. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℤ,\n    PowerSeries.mk (fun n => (a n : ℚ)) =\n      (PowerSeries.exp ℚ).subst (A397242ResidueTwo.exponent a) →\n    ∀ n : ℕ, 0 < n →\n      (a n % 3 = 2 ↔ ∃ i j : ℕ, i < j ∧ n + 2 = 3 ^ i + 3 ^ j)\n",
+    "state": "preparing",
+    "target_digest": "e6ae495176397ba873972e6086d68ca346227b7963a24b15bfb8f42d7e1bb433"
+  },
+  "target_id": "proposition"
+}
